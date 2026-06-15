@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Рецензия на «{{ book.title }}»{% endblock %}
+{% block content %}
+<h2>Рецензия на «{{ book.title }}»</h2>
+
+<form method="post" novalidate onsubmit="console.log('Форма рецензии отправляется!'); return true;">
+    {{ form.hidden_tag() }}
+    
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            <strong>Исправьте ошибки в форме:</strong>
+            <ul class="mb-0">
+            {% for field, errors in form.errors.items() %}
+                {% for error in errors %}
+                    <li>{{ form[field].label.text }}: {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <div class="mb-3">
+        {{ form.rating.label(class="form-label") }}
+        {{ form.rating(class="form-select", required=True) }}
+    </div>
+    <div class="mb-3">
+        {{ form.text.label(class="form-label") }}
+        {{ form.text(class="form-control", rows=8, id="rev-md", required=True) }}
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{{ url_for('book_view', book_id=book.id) }}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    new EasyMDE({element: document.getElementById('rev-md')});
+</script>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Модерация рецензий{% endblock %}
+{% block content %}
+<h1>Рецензии на рассмотрении</h1>
+<table class="table">
+    <thead class="table-dark">
+        <tr><th>Книга</th><th>Пользователь</th><th>Дата</th><th>Действие</th></tr>
+    </thead>
+    <tbody>
+    {% for r in reviews %}
+        <tr>
+            <td>{{ r.book.title }}</td>
+            <td>{{ r.user.full_name }}</td>
+            <td>{{ r.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+            <td><a class="btn btn-sm btn-primary" href="{{ url_for('review_moderate', review_id=r.id) }}">Рассмотреть</a></td>
+        </tr>
+    {% else %}
+        <tr><td colspan="4" class="text-center">Нет рецензий на модерации</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+        {% if pagination.has_prev %}<li class="page-item"><a class="page-link" href="?page={{ pagination.prev_num }}">«</a></li>{% endif %}
+        {% for p in pagination.iter_pages() %}
+            {% if p %}<li class="page-item {% if p == pagination.page %}active{% endif %}"><a class="page-link" href="?page={{ p }}">{{ p }}</a></li>
+            {% else %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}
+        {% endfor %}
+        {% if pagination.has_next %}<li class="page-item"><a class="page-link" href="?page={{ pagination.next_num }}">»</a></li>{% endif %}
+    </ul>
+</nav>
+{% endblock %}

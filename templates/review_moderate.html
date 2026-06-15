@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Модерация рецензии{% endblock %}
+{% block content %}
+<h2>Рецензия на «{{ review.book.title }}»</h2>
+<p><b>Автор:</b> {{ review.user.full_name }}</p>
+<p><b>Оценка:</b> {{ review.rating }}</p>
+<p><b>Дата:</b> {{ review.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+<div class="border p-3 bg-light mb-3">{{ sanitize_md(review.text) | safe }}</div>
+
+<form method="post" action="{{ url_for('review_approve', review_id=review.id) }}" class="d-inline">
+    <button class="btn btn-success">Одобрить</button>
+</form>
+<form method="post" action="{{ url_for('review_reject', review_id=review.id) }}" class="d-inline ms-2">
+    <button class="btn btn-danger">Отклонить</button>
+</form>
+<a href="{{ url_for('moderation') }}" class="btn btn-secondary ms-2">Назад</a>
+{% endblock %}

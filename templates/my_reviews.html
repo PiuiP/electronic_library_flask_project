@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Мои рецензии{% endblock %}
+{% block content %}
+<h1>Мои рецензии</h1>
+<table class="table">
+    <thead class="table-dark">
+        <tr><th>Книга</th><th>Оценка</th><th>Статус</th><th>Текст</th><th>Дата</th></tr>
+    </thead>
+    <tbody>
+    {% for r in reviews %}
+        <tr>
+            <td><a href="{{ url_for('book_view', book_id=r.book_id) }}">{{ r.book.title }}</a></td>
+            <td>{{ r.rating }}</td>
+            <td>
+                {% if r.status.name == 'одобрена' %}<span class="badge bg-success">{{ r.status.name }}</span>
+                {% elif r.status.name == 'отклонена' %}<span class="badge bg-danger">{{ r.status.name }}</span>
+                {% else %}<span class="badge bg-warning text-dark">{{ r.status.name }}</span>{% endif %}
+            </td>
+            <td>{{ r.text[:100] }}{% if r.text|length > 100 %}…{% endif %}</td>
+            <td>{{ r.created_at.strftime('%d.%m.%Y') }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="5" class="text-center">Рецензий пока нет</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

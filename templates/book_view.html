@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        {% if book.cover %}
+            <img src="{{ url_for('static', filename='covers/' + book.cover.filename) }}" class="img-fluid cover-big">
+        {% endif %}
+    </div>
+    <div class="col-md-8">
+        <h1>{{ book.title }}</h1>
+        <p><strong>Автор:</strong> {{ book.author }}</p>
+        <p><strong>Издательство:</strong> {{ book.publisher }}</p>
+        <p><strong>Год:</strong> {{ book.year }}</p>
+        <p><strong>Страниц:</strong> {{ book.pages }}</p>
+        <p><strong>Жанры:</strong> {{ book.genres | map(attribute='name') | join(', ') }}</p>
+        <p><strong>Средняя оценка:</strong> {{ book.average_rating or '—' }} (рецензий: {{ book.review_count }})</p>
+
+        <h3>Описание</h3>
+        <div class="border p-3 bg-light">{{ sanitize_md(book.description) | safe }}</div>
+    </div>
+</div>
+
+<hr>
+<h3>Рецензии</h3>
+{% for r in book.approved_reviews %}
+    <div class="card mb-2">
+        <div class="card-body">
+            <h6>{{ r.user.full_name }} · оценка {{ r.rating }} · {{ r.created_at.strftime('%d.%m.%Y') }}</h6>
+            <div>{{ sanitize_md(r.text) | safe }}</div>
+        </div>
+    </div>
+{% else %}
+    <p class="text-muted">Пока нет одобренных рецензий.</p>
+{% endfor %}
+
+{% if current_user.is_authenticated %}
+    {% if user_review %}
+        <div class="alert alert-info mt-3">
+            Ваша рецензия (статус: <b>{{ user_review.status.name }}</b>):<br>
+            {{ sanitize_md(user_review.text) | safe }}
+        </div>
+    {% else %}
+        <a href="{{ url_for('review_add', book_id=book.id) }}" class="btn btn-primary mt-3">Написать рецензию</a>
+    {% endif %}
+{% endif %}
+{% endblock %}

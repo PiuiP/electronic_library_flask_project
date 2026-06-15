@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_book_form.html" import render_book_form %}
+{% block title %}Добавление книги{% endblock %}
+{% block content %}
+<h1>Добавление книги</h1>
+{{ render_book_form(form) }}
+{% endblock %}
+{% block scripts %}
+<script>new EasyMDE({element: document.getElementById('desc-md')});</script>
+{% endblock %}

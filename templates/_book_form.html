@@ -1,0 +1,59 @@
+{% macro render_book_form(form, is_edit=False) %}
+<form method="post" enctype="multipart/form-data" novalidate onsubmit="console.log('Форма отправляется!'); return true;">
+    {{ form.hidden_tag() }}
+    
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            <strong>Исправьте ошибки в форме:</strong>
+            <ul class="mb-0">
+            {% for field, errors in form.errors.items() %}
+                {% for error in errors %}
+                    <li>{{ form[field].label.text }}: {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <div class="mb-3">
+        {{ form.title.label(class="form-label") }}
+        {{ form.title(class="form-control", required=True) }}
+    </div>
+    <div class="mb-3">
+        {{ form.description.label(class="form-label") }}
+        {{ form.description(class="form-control", rows=6, id="desc-md") }}
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            {{ form.year.label(class="form-label") }}
+            {{ form.year(class="form-control", required=True) }}
+        </div>
+        <div class="col-md-4 mb-3">
+            {{ form.publisher.label(class="form-label") }}
+            {{ form.publisher(class="form-control", required=True) }}
+        </div>
+        <div class="col-md-4 mb-3">
+            {{ form.pages.label(class="form-label") }}
+            {{ form.pages(class="form-control", required=True) }}
+        </div>
+    </div>
+    <div class="mb-3">
+        {{ form.author.label(class="form-label") }}
+        {{ form.author(class="form-control", required=True) }}
+    </div>
+    <div class="mb-3">
+        {{ form.genres.label(class="form-label") }}
+        {{ form.genres(class="form-select", size=6, required=True) }}
+        <div class="form-text text-danger">⚠️ Зажмите клавишу Ctrl (или Cmd) и кликните мышкой по жанрам, чтобы выбрать их!</div>
+    </div>
+    {% if not is_edit and form.cover_file %}
+        <div class="mb-3">
+            {{ form.cover_file.label(class="form-label") }}
+            {{ form.cover_file(class="form-control", required=True) }}
+        </div>
+    {% endif %}
+    
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endmacro %}
